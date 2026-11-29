@@ -113,7 +113,7 @@ function v5imraan_consent_services() {
 		);
 	}
 
-	if ( is_singular( 'post' ) ) { // Auto ads only on single posts.
+	if ( v5imraan_ads_allowed() ) { // IMRAAN_ADS_ALL_POSTS in functions.php.
 		$services[] = array(
 			'id'       => 'adsense',
 			'category' => 'marketing',

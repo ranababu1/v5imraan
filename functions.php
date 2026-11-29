@@ -188,9 +188,41 @@ function v5imraan_adsense_script_tag( $tag, $handle ) {
 	return str_replace( '<script', '<script data-ad-client="ca-pub-1106747567696734" async', $tag );
 }
 
-function v5imraan_enqueue_adsense() {
+/**
+ * Ads flag.
+ *   0 = ads only on single posts published before IMRAAN_ADS_CUTOFF.
+ *   1 = ads on every single post.
+ * Pages, archives, search and the homepage never get ads either way.
+ * Override with the 'imraan_ads_all_posts' filter.
+ */
+if ( ! defined( 'IMRAAN_ADS_ALL_POSTS' ) ) {
+	define( 'IMRAAN_ADS_ALL_POSTS', 0 );
+}
+if ( ! defined( 'IMRAAN_ADS_CUTOFF' ) ) {
+	define( 'IMRAAN_ADS_CUTOFF', '2014-01-01 00:00:00' );
+}
+
+/**
+ * Whether the current request may load AdSense.
+ *
+ * @return bool
+ */
+function v5imraan_ads_allowed() {
 	if ( ! is_singular( 'post' ) ) {
-		return; // Auto ads only on single posts, not the homepage, archives or pages.
+		return false;
+	}
+	$post_id = get_queried_object_id();
+	if ( (bool) apply_filters( 'imraan_ads_all_posts', (bool) IMRAAN_ADS_ALL_POSTS ) ) {
+		$allowed = true;
+	} else {
+		$allowed = get_post_field( 'post_date', $post_id ) < IMRAAN_ADS_CUTOFF;
+	}
+	return (bool) apply_filters( 'imraan_ads_allowed', $allowed, $post_id );
+}
+
+function v5imraan_enqueue_adsense() {
+	if ( ! v5imraan_ads_allowed() ) {
+		return; // See IMRAAN_ADS_ALL_POSTS above.
 	}
 	if ( apply_filters( 'v5imraan_consent_gate_third_party', true ) ) {
 		return; // Loaded by the consent-gated loader in inc/consent.php.
