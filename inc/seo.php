@@ -817,3 +817,44 @@ endif;
 add_filter( 'wpseo_title', 'v5imraan_term_meta_title', 20 );
 add_filter( 'wpseo_opengraph_title', 'v5imraan_term_meta_title', 20 );
 add_filter( 'wpseo_twitter_title', 'v5imraan_term_meta_title', 20 );
+
+if ( ! function_exists( 'v5imraan_wpseo_opengraph_url' ) ) :
+	/**
+	 * Make Yoast's og:url match the page's canonical URL on paginated views.
+	 *
+	 * Yoast self-canonicalises /blog/page/N/, /author/imran/page/N/ and
+	 * category /page/N/ but leaves og:url pointing at page 1. Ahrefs
+	 * flags that as "Open Graph URL not matching canonical".
+	 *
+	 * @param string $og_url URL Yoast is about to print in og:url.
+	 * @return string
+	 */
+	function v5imraan_wpseo_opengraph_url( $og_url ) {
+		static $busy = false;
+		if ( $busy || ! is_paged() ) {
+			return $og_url;
+		}
+
+		$canonical = '';
+		$busy      = true;
+		if ( function_exists( 'YoastSEO' ) ) {
+			$meta = YoastSEO()->meta->for_current_page();
+			if ( $meta && ! empty( $meta->canonical ) ) {
+				$canonical = $meta->canonical;
+			}
+		}
+		$busy = false;
+
+		if ( is_string( $canonical ) && '' !== $canonical ) {
+			return $canonical;
+		}
+
+		$paged = (int) get_query_var( 'paged' );
+		if ( $paged > 1 && is_string( $og_url ) && '' !== $og_url ) {
+			return user_trailingslashit( trailingslashit( $og_url ) . 'page/' . $paged );
+		}
+
+		return $og_url;
+	}
+endif;
+add_filter( 'wpseo_opengraph_url', 'v5imraan_wpseo_opengraph_url', 20 );
