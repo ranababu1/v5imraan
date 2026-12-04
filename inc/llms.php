@@ -5,7 +5,7 @@
  * Serves https://imraan.in/llms.txt dynamically from WordPress so the
  * file is always current, flagship-first, and byte-for-byte without a
  * BOM: site summary, pillar hubs, then the latest posts of each
- * flagship cluster (System Design, Java, Compliance, AI).
+ * flagship cluster (System Design, Java, Frontend, Compliance, AI).
  *
  * IMPORTANT: a physical llms.txt in the web root bypasses WordPress
  * entirely (the web server serves static files before PHP runs).
@@ -137,6 +137,7 @@ if ( ! function_exists( 'v5imraan_build_llms_txt' ) ) :
 			array( 'Blog', $blog_url, __( 'All articles.', 'v5imraan' ) ),
 			array( 'System Design', home_url( '/system-design/' ), __( 'Scaling, load balancing, reliability, observability, distributed systems.', 'v5imraan' ) ),
 			array( 'Java', home_url( '/backend-development/java/' ), __( 'Deep Java and Spring Boot tutorials.', 'v5imraan' ) ),
+			array( 'Frontend Development', home_url( '/frontend-development/' ), __( 'HTML5, CSS, and modern frontend guides.', 'v5imraan' ) ),
 			array( 'Compliance', home_url( '/compliance/' ), __( 'Cookie consent, data privacy and user rights, sensitive data protection.', 'v5imraan' ) ),
 			array( 'AI', home_url( '/ai/' ), __( 'Applied AI, agentic workflows, and automation.', 'v5imraan' ) ),
 		);
@@ -154,6 +155,14 @@ if ( ! function_exists( 'v5imraan_build_llms_txt' ) ) :
 				'Java'          => array(
 					array( 'java' ),
 					5,
+				),
+				'CSS'           => array(
+					array( 'css' ),
+					18,
+				),
+				'HTML5'         => array(
+					array( 'html5' ),
+					19,
 				),
 				'Compliance'    => array(
 					array( 'cookie-compliance', 'data-privacy-user-rights', 'sensitive-data-protection' ),
