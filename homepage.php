@@ -82,7 +82,7 @@ get_header(); ?>
         foreach ( array( 1, 2 ) as $pass ) :
           foreach ( $logos as $logo ) :
         ?>
-            <img src="<?php echo esc_url( $logo_uri . $logo[0] ); ?>" width="<?php echo (int) $logo[2]; ?>" height="64" alt="<?php echo 2 === $pass ? '' : esc_attr( $logo[1] ); ?>"<?php echo 2 === $pass ? ' aria-hidden="true"' : ''; ?> loading="lazy" decoding="async">
+            <img src="<?php echo esc_url( $logo_uri . $logo[0] ); ?>" width="<?php echo (int) $logo[2]; ?>" height="64" alt="<?php echo 2 === $pass ? '' : esc_attr( $logo[1] ); ?>"<?php echo 2 === $pass ? ' aria-hidden="true"' : ''; ?><?php echo in_array( $logo[0], array( 'delta.webp', 'fox-sports.webp' ), true ) ? ' class="is-compact"' : ''; ?> loading="lazy" decoding="async">
         <?php
           endforeach;
         endforeach;
