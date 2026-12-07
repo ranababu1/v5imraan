@@ -139,7 +139,7 @@ if ( ! function_exists( 'v5imraan_build_llms_txt' ) ) :
 			array( 'Java', home_url( '/backend-development/java/' ), __( 'Deep Java and Spring Boot tutorials.', 'v5imraan' ) ),
 			array( 'Frontend Development', home_url( '/frontend-development/' ), __( 'HTML5, CSS, and modern frontend guides.', 'v5imraan' ) ),
 			array( 'DevOps', home_url( '/devops/' ), __( 'Docker, Kubernetes, and production operations guides.', 'v5imraan' ) ),
-			array( 'Compliance', home_url( '/compliance/' ), __( 'Cookie consent, data privacy and user rights, sensitive data protection.', 'v5imraan' ) ),
+			array( 'Compliance', home_url( '/compliance/' ), __( 'India DPDP Act, cookie consent, data privacy and user rights, sensitive data protection.', 'v5imraan' ) ),
 			array( 'AI', home_url( '/ai/' ), __( 'Applied AI, agentic workflows, and automation.', 'v5imraan' ) ),
 		);
 		foreach ( $hubs as $hub ) {
@@ -174,7 +174,7 @@ if ( ! function_exists( 'v5imraan_build_llms_txt' ) ) :
 					20,
 				),
 				'Compliance'    => array(
-					array( 'cookie-compliance', 'data-privacy-user-rights', 'sensitive-data-protection' ),
+					array( 'dpdp', 'cookie-compliance', 'data-privacy-user-rights', 'sensitive-data-protection' ),
 					5,
 				),
 				'AI and Agents' => array(
